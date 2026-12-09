@@ -16,9 +16,12 @@ STORY = (
 )
 
 # The gate only accepts 1-280 characters, so fail loudly instead of
-# shipping a story the judge never sees.
+# shipping a story the judge never sees. The brief also demands exactly
+# two sentences, so check the sentence count too, not just the length.
 if not (1 <= len(STORY) <= 280) or not STORY.strip():
     raise SystemExit(f"entry story must be 1-280 chars, got {len(STORY)}")
+if STORY.count(".") != 2:
+    raise SystemExit(f"entry story must be exactly 2 sentences, got {STORY.count('.')} stops")
 
 os.makedirs("/output", exist_ok=True)
 with open("/output/entry.txt", "w", encoding="utf-8") as f:
